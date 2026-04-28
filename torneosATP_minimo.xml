@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<torneosATP xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="torneosATP.xsd">
+
+    <torneo>
+        <nombre>Roland Garros</nombre>
+        <fechaIni>2026-01-01</fechaIni>
+        <fechaFin>2026-01-02</fechaFin>
+
+        <puntosATP>
+            <ronda puntos="10">2da ronda</ronda>
+            <ronda puntos="50">cuartos</ronda>
+            <ronda puntos="200">ganador</ronda>
+        </puntosATP>
+
+        <cuadro>
+            <cruce>
+                <jugador nombre="Álvaro Pérez" rankingTorneo="1"/>
+                <jugador nombre="Carlos Alcaraz"  rankingTorneo="2"/>
+            </cruce>
+        </cuadro>
+
+        <partidos>
+            <partido>
+                <tipo>individual masculino</tipo>
+                <jugadores>
+                    <lado1>
+                        <jugador nombre="Álvaro Pérez" rankingTorneo="1"/>
+                    </lado1>
+                    <lado2>
+                        <jugador nombre="Carlos Alcaraz" rankingTorneo="2"/>
+                    </lado2>
+                </jugadores>
+                <resultado>
+                    <set numero="1">
+                        <juegos lado1="6" lado2="4"/>
+                    </set>
+                </resultado>
+            </partido>
+        </partidos>
+    </torneo>
+
+</torneosATP>

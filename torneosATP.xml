@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:simpleType name="tipoFecha">
+        <xs:restriction base="xs:date">
+            <xs:minLength value="1" />
+        </xs:restriction>
+    </xs:simpleType>
+
+  
+    <xs:simpleType name="enteroPositivo">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+  
+    <xs:simpleType name="enteroNoNegativo">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoNombre">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="textoRonda">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="2da ronda"/>
+            <xs:enumeration value="3ra ronda"/>
+            <xs:enumeration value="cuartos"/>
+            <xs:enumeration value="semis"/>
+            <xs:enumeration value="finalista"/>
+            <xs:enumeration value="ganador"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoModalidad">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="individual masculino"/>
+            <xs:enumeration value="individual femenino"/>
+            <xs:enumeration value="dobles masculino"/>
+            <xs:enumeration value="dobles femenino"/>
+            <xs:enumeration value="dobles mixtos"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoEstado">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="en juego"/>
+            <xs:enumeration value="finalizado"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoPuntoJuego">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="0"/>
+            <xs:enumeration value="15"/>
+            <xs:enumeration value="30"/>
+            <xs:enumeration value="40"/>
+            <xs:enumeration value="AD"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+ 
+    <xs:complexType name="tipoRonda">
+        <xs:simpleContent>
+            <xs:extension base="textoRonda">
+                <xs:attribute name="puntos" type="enteroPositivo" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="tipoPuntosATP">
+        <xs:sequence>
+            <xs:element name="ronda" type="tipoRonda" minOccurs="3" maxOccurs="6"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="tipoJugador">
+        <xs:attribute name="nombre" type="tipoNombre" use="required"/>
+        <xs:attribute name="rankingTorneo" type="enteroPositivo" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="tipoCruce">
+        <xs:sequence>
+            <xs:element name="jugador" type="tipoJugador" minOccurs="2" maxOccurs="2"/>
+        </xs:sequence>
+        <xs:attribute name="numero" type="enteroPositivo" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="tipoCuadro">
+        <xs:sequence>
+            <xs:element name="cruce" type="tipoCruce" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="tipoLado">
+        <xs:sequence>
+            <xs:element name="jugador" type="tipoJugador" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="tipoJugadores">
+        <xs:sequence>
+            <xs:element name="lado1" type="tipoLado"/>
+            <xs:element name="lado2" type="tipoLado"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="tipoJuegos">
+        <xs:attribute name="lado1" type="enteroNoNegativo" use="required"/>
+        <xs:attribute name="lado2" type="enteroNoNegativo" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="tipoPuntosJuego">
+        <xs:attribute name="lado1" type="tipoPuntoJuego" use="required"/>
+        <xs:attribute name="lado2" type="tipoPuntoJuego" use="required"/>
+    </xs:complexType>
+  
+    <xs:complexType name="tipoSet">
+        <xs:sequence>
+            <xs:element name="juegos" type="tipoJuegos"     minOccurs="1" maxOccurs="1"/>
+            <xs:element name="puntosJuego" type="tipoPuntosJuego" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+        <xs:attribute name="numero" type="enteroPositivo" use="required"/>
+    </xs:complexType>
+    <xs:complexType name="tipoResultado">
+        <xs:sequence>
+            <xs:element name="set" type="tipoSet" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="tipoPartido">
+        <xs:sequence>
+            <xs:element name="tipo"  type="tipoModalidad"/>
+            <xs:element name="jugadores" type="tipoJugadores"/>
+            <xs:element name="resultado" type="tipoResultado"/>
+        </xs:sequence>
+        <xs:attribute name="estado" type="tipoEstado" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="tipoPartidos">
+        <xs:sequence>
+            <xs:element name="partido" type="tipoPartido" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType
+  
+    <xs:complexType name="tipoTorneo">
+        <xs:sequence>
+            <xs:element name="nombre" type="tipoNombre"/>
+            <xs:element name="fechaIni" type="tipoFecha"/>
+            <xs:element name="fechaFin" type="tipoFecha"/>
+            <xs:element name="puntosATP" type="tipoPuntosATP"/>
+            <xs:element name="cuadro" type="tipoCuadro"/>
+            <xs:element name="partidos" type="tipoPartidos"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:element name="torneosATP">
+        <xs:complexType>
+        <xs:sequence>
+            <xs:element name="torneo" type="tipoTorneo" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
